@@ -1,0 +1,38 @@
+.activity-input label{
+font-weight:500;
+margin-top:12px;
+color:#495057;
+}
+
+.activity-input input,
+.activity-input select{
+border-radius:8px;
+padding:10px;
+border:1px solid #dee2e6;
+transition:0.2s;
+}
+
+.activity-input input:focus,
+.activity-input select:focus{
+border-color:#0d6efd;
+box-shadow:none;
+}
+
+.card{
+border-radius:14px;
+background:#ffffff;
+}
+
+body{
+background-color:#f5f7fa;
+}
+
+.btn-primary{
+border-radius:8px;
+font-weight:500;
+padding:10px;
+}
+
+#healthScore{
+letter-spacing:1px;
+}

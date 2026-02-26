@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid">
+
+<h3 class="mb-4">Digital Twin Profile</h3>
+
+<div class="row g-4">
+
+<!-- PROFILE INPUT -->
+<div class="col-lg-6">
+<div class="card p-4 shadow-sm">
+
+<h5>Patient Medical Profile</h5>
+
+<input id="age"
+placeholder="Age"
+class="form-control mb-2">
+
+<select id="gender"
+class="form-control mb-2">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input id="height"
+placeholder="Height (cm)"
+class="form-control mb-2">
+
+<input id="weight"
+placeholder="Weight (kg)"
+class="form-control mb-2">
+
+<input id="blood_group"
+placeholder="Blood Group"
+class="form-control mb-2">
+
+<select id="diabetes"
+class="form-control mb-2">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<select id="hypertension"
+class="form-control mb-2">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<select id="heart_disease"
+class="form-control mb-3">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<button
+class="btn btn-primary w-100"
+onclick="saveProfile()">
+Save Digital Twin
+</button>
+
+</div>
+</div>
+
+
+<!-- DIGITAL STATUS -->
+<div class="col-lg-6">
+<div class="card p-4 shadow-sm text-center">
+
+<h5>Virtual Health State</h5>
+
+<h1 class="text-primary">
+{{ health_score }}
+</h1>
+
+<p>Digital Twin Health Index</p>
+
+<hr>
+
+<h6>BMI</h6>
+<h4>
+{{ bmi if bmi else "-" }}
+</h4>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<script src="{{ url_for('static',
+filename='js/script.js') }}"></script>
+
+{% endblock %}

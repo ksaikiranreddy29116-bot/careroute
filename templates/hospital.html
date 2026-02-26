@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="mb-3">Smart Healthcare Support</h2>
+
+<div class="alert alert-info">
+📍 Detecting nearby hospitals using AI + GPS
+</div>
+
+<!-- MAP -->
+<div id="map"
+style="height:500px;
+border-radius:10px;">
+</div>
+
+</div>
+
+
+<!-- Leaflet Map -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+<script>
+
+let map;
+
+function initMap(lat, lon){
+
+map = L.map('map').setView([lat, lon], 13);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+).addTo(map);
+
+
+// USER LOCATION
+L.marker([lat,lon])
+.addTo(map)
+.bindPopup("You are here")
+.openPopup();
+
+loadHospitals(lat,lon);
+}
+
+
+function loadHospitals(lat, lon){
+
+fetch("/get_hospitals",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+lat:lat,
+lon:lon
+})
+})
+.then(res=>res.json())
+.then(data=>{
+
+data.hospitals.forEach(h=>{
+
+let marker =
+L.marker([h.lat,h.lon])
+.addTo(map);
+
+marker.bindPopup(`
+<b>${h.name}</b><br>
+<button onclick="
+window.open(
+'https://www.google.com/maps?q=${h.lat},${h.lon}'
+)">
+Navigate
+</button>
+`);
+
+});
+
+});
+
+}
+
+
+// GPS
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(
+pos=>{
+initMap(
+pos.coords.latitude,
+pos.coords.longitude
+);
+},
+()=>{
+alert("Location permission required");
+});
+
+}else{
+alert("GPS not supported");
+}
+
+</script>
+
+{% endblock %}

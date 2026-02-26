@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid">
+
+<h3 class="mb-4 fw-semibold">
+Health Dashboard
+</h3>
+
+<div class="row g-4">
+
+<!-- HEALTH SCORE -->
+<div class="col-md-3">
+<div class="card shadow-sm p-4 text-center">
+<h6>Health Score</h6>
+<h2 class="text-success">
+{{ health_score }}
+</h2>
+</div>
+</div>
+
+
+<!-- BASIC HEART RISK -->
+<div class="col-md-3">
+<div class="card shadow-sm p-4 text-center">
+<h6>Lifestyle Risk</h6>
+<h2 class="text-warning">
+{{ heart_risk }}%
+</h2>
+</div>
+</div>
+
+
+<!-- AI RISK -->
+<div class="col-md-3">
+<div class="card shadow-sm p-4 text-center">
+<h6>AI Disease Risk</h6>
+<h2 id="aiRisk"
+class="text-danger">
+Loading...
+</h2>
+</div>
+</div>
+
+
+<!-- DIGITAL STATUS -->
+<div class="col-md-3">
+<div class="card shadow-sm p-4 text-center">
+<h6>Digital Twin</h6>
+<h2 class="text-primary">
+Active
+</h2>
+</div>
+</div>
+
+</div>
+
+
+<!-- AI SUMMARY -->
+<div class="card mt-4 shadow-sm p-4">
+
+<h5>AI Preventive Insight</h5>
+
+<p class="text-muted">
+Risk prediction is continuously calculated
+using lifestyle behavior and medical profile.
+Improve sleep, hydration and activity
+to reduce long-term cardiovascular risk.
+</p>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='js/script.js') }}"></script>
+
+{% endblock %}

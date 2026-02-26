@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid">
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h3 class="fw-semibold">Daily Activity Monitoring</h3>
+<span class="text-muted">
+Digital Twin Lifestyle Input
+</span>
+</div>
+
+
+<div class="row g-4">
+
+<!-- ================= INPUT PANEL ================= -->
+<div class="col-lg-6">
+
+<div class="card shadow-sm border-0 p-4">
+
+<h5 class="mb-3">Lifestyle Parameters</h5>
+
+<div class="activity-input">
+
+<label>🚶 Steps</label>
+<input id="steps" type="number"
+class="form-control">
+
+<label>😴 Sleep Duration (hrs)</label>
+<input id="sleep" type="number"
+class="form-control">
+
+<label>💧 Water Intake (Liters)</label>
+<input id="water" type="number"
+class="form-control">
+
+<label>🧠 Stress Level</label>
+<input id="stress" type="number"
+class="form-control">
+
+<label>❤️ Heart Rate</label>
+<input id="heart_rate" type="number"
+class="form-control">
+
+<label>🔥 Calories Intake</label>
+<input id="calories" type="number"
+class="form-control">
+
+<label>🚬 Smoking Status</label>
+<select id="smoking"
+class="form-control">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<button
+class="btn btn-primary mt-4 w-100"
+onclick="saveActivity()">
+Save Today's Activity
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+
+<!-- ================= DIGITAL TWIN STATUS ================= -->
+<div class="col-lg-6">
+
+<div class="card shadow-sm border-0 p-4 text-center">
+
+<h5 class="mb-3">Digital Twin Health Status</h5>
+
+<h1 id="healthScore"
+class="display-4 fw-bold text-primary">
+0
+</h1>
+
+<p class="text-muted">
+Real-time lifestyle health index
+</p>
+
+<canvas id="scoreChart"
+style="max-height:260px;"></canvas>
+
+<hr>
+
+<div class="row mt-3">
+
+<div class="col">
+<h6>Condition</h6>
+<p id="healthLabel"
+class="fw-semibold text-success">
+Stable
+</p>
+</div>
+
+<div class="col">
+<h6>Risk Trend</h6>
+<p class="fw-semibold text-muted">
+Monitoring
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/activity.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static',
+filename='js/script.js') }}"></script>
+
+{% endblock %}

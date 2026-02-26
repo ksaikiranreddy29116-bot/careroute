@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CareRoute</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<h2>CareRoute</h2>
+
+<ul>
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/activity">Daily Activity</a></li>
+<li><a href="/digital">Digital Twin</a></li>
+<li><a href="/simulation">Simulation</a></li>
+<li><a href="/diet">Diet Planner</a></li>
+<li><a href="/hospital">Hospitals</a></li>
+<li><a href="/insights">Health Insights</a></li>
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</div>
+
+</body>
+</html>
